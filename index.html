@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KKELL Cyber Community</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+font-family:Consolas,monospace;
+}
+
+body{
+background:#000;
+color:#00ff41;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-1;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,.85);
+padding:15px;
+text-align:center;
+border-bottom:1px solid #00ff41;
+backdrop-filter:blur(5px);
+}
+
+nav a{
+color:#00ff41;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.logo{
+font-size:100px;
+font-weight:bold;
+text-shadow:
+0 0 10px #00ff41,
+0 0 20px #00ff41,
+0 0 40px #00ff41;
+}
+
+.typing{
+font-size:24px;
+border-right:3px solid #00ff41;
+white-space:nowrap;
+overflow:hidden;
+width:21ch;
+animation:
+typing 4s steps(21),
+blink .8s infinite;
+}
+
+@keyframes typing{
+from{width:0}
+to{width:21ch}
+}
+
+@keyframes blink{
+50%{border-color:transparent}
+}
+
+.btn{
+margin-top:30px;
+padding:15px 30px;
+background:#00ff41;
+color:#000;
+text-decoration:none;
+font-weight:bold;
+border-radius:30px;
+}
+
+section{
+padding:100px 10%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+text-shadow:0 0 15px #00ff41;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:rgba(0,255,65,.08);
+border:1px solid #00ff41;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 15px rgba(0,255,65,.4);
+}
+
+.card:hover{
+transform:translateY(-5px);
+transition:.3s;
+}
+
+footer{
+text-align:center;
+padding:30px;
+border-top:1px solid #00ff41;
+}
+
+.glow{
+color:#00ff41;
+text-shadow:0 0 15px #00ff41;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<nav>
+<a href="#about">ABOUT</a>
+<a href="#mission">MISSION</a>
+<a href="#team">TEAM</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<section class="hero">
+
+<div class="logo">KKELL</div>
+
+<div class="typing">
+CYBER COMMUNITY
+</div>
+
+<a href="#about" class="btn">
+ACCESS SYSTEM
+</a>
+
+</section>
+
+<section id="about">
+
+<h2 class="title">ABOUT</h2>
+
+<div class="card">
+<p>
+KKELL Cyber Community adalah komunitas teknologi yang
+berfokus pada pemrograman, pengembangan website,
+jaringan komputer, keamanan digital, dan kolaborasi
+antar anggota untuk belajar serta berkembang bersama.
+</p>
+</div>
+
+</section>
+
+<section id="mission">
+
+<h2 class="title">MISSION</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>💻 Programming</h3>
+<br>
+<p>Mengembangkan skill coding dan website modern.</p>
+</div>
+
+<div class="card">
+<h3>🌐 Networking</h3>
+<br>
+<p>Belajar jaringan komputer dan teknologi internet.</p>
+</div>
+
+<div class="card">
+<h3>🛡 Cyber Security</h3>
+<br>
+<p>Memahami keamanan digital secara etis dan bertanggung jawab.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="team">
+
+<h2 class="title">CORE TEAM</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Founder</h3>
+<p>KKELL Community</p>
+</div>
+
+<div class="card">
+<h3>Developer</h3>
+<p>Web & Application Team</p>
+</div>
+
+<div class="card">
+<h3>Cyber Division</h3>
+<p>Research & Learning Team</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<h2 class="title">CONTACT</h2>
+
+<div class="card">
+
+<p>📧 Email : admin@kkell.my.id</p>
+<br>
+
+<p>📷 Instagram : @kkell.cyber</p>
+<br>
+
+<p>💬 Discord : KKELL Community</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p class="glow">
+© 2026 KKELL CYBER COMMUNITY
+</p>
+
+</footer>
+
+<script>
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+const chars="01";
+const fontSize=16;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let x=0;x<columns;x++){
+drops[x]=1;
+}
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff41";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=
+chars[Math.floor(Math.random()*chars.length)];
+
+ctx.fillText(
+text,
+i*fontSize,
+drops[i]*fontSize
+);
+
+if(
+drops[i]*fontSize>canvas.height &&
+Math.random()>0.975
+){
+drops[i]=0;
+}
+
+drops[i]++;
+}
+}
+
+setInterval(draw,35);
+
+window.addEventListener("resize",()=>{
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
